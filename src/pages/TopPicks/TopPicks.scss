@@ -1,0 +1,144 @@
+@use '../../styles/variables.scss' as *;
+
+.top-picks {
+  .page-header {
+    margin-bottom: 2rem;
+
+    h2 {
+      margin: 0 0 0.5rem 0;
+      font-size: 2rem;
+      font-weight: $font-weight-bold;
+      color: $gray-900;
+    }
+
+    .page-description {
+      margin: 0;
+      font-size: 1rem;
+      color: $gray-600;
+    }
+  }
+
+  .filter-card {
+    margin-bottom: 2rem;
+  }
+
+  .stocks-section {
+    .stocks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .stock-card {
+      position: relative;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+      border: 1.5px solid $gray-200;
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(133, 105, 255, 0.15);
+        border-color: $primary-400;
+      }
+
+      .stock-rank-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        min-width: 32px;
+        height: 32px;
+        padding: 0 0.5rem;
+        background: linear-gradient(135deg, $primary-600 0%, $primary-700 100%);
+        color: white;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: $font-weight-bold;
+        font-size: 0.75rem;
+        white-space: nowrap;
+        overflow: hidden;
+        box-sizing: border-box;
+      }
+
+      .stock-header {
+        .stock-symbol {
+          font-size: 1.5rem;
+          font-weight: $font-weight-bold;
+          color: $gray-900;
+          margin-bottom: 0.25rem;
+        }
+
+        .stock-sector {
+          font-size: 0.875rem;
+          color: $gray-600;
+        }
+      }
+
+      .stock-metrics {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1rem;
+        background-color: $gray-50;
+        border-radius: 8px;
+
+        .metric-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+
+          .metric-label {
+            font-size: 0.875rem;
+            color: $gray-600;
+            font-weight: $font-weight-medium;
+          }
+
+          .metric-value {
+            font-size: 1rem;
+            font-weight: $font-weight-semibold;
+            color: $gray-900;
+
+            &.positive {
+              color: $success-default;
+            }
+
+            &.negative {
+              color: $error-default;
+            }
+          }
+        }
+      }
+
+      .stock-date {
+        font-size: 0.75rem;
+        color: $gray-500;
+        text-align: right;
+      }
+    }
+  }
+
+  .loading,
+  .no-data {
+    text-align: center;
+    padding: 3rem;
+    color: $gray-500;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-picks {
+    .stocks-section .stocks-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

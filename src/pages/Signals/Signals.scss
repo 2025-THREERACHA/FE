@@ -1,0 +1,130 @@
+@use '../../styles/variables.scss' as *;
+
+.signals {
+  .page-header {
+    margin-bottom: 2rem;
+
+    h2 {
+      margin: 0 0 0.5rem 0;
+      font-size: 2rem;
+      font-weight: $font-weight-bold;
+      color: $gray-900;
+    }
+
+    .page-description {
+      margin: 0;
+      font-size: 1rem;
+      color: $gray-600;
+    }
+  }
+
+  .filter-card {
+    margin-bottom: 2rem;
+  }
+
+  .signals-section {
+    .signals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .signal-card {
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+      border: 1.5px solid $gray-200;
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        border-color: $primary-400;
+      }
+
+      .signal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .signal-symbol {
+          font-size: 1.5rem;
+          font-weight: $font-weight-bold;
+          color: $gray-900;
+        }
+
+        .signal-badge {
+          padding: 0.5rem 1rem;
+          border-radius: 20px;
+          color: white;
+          font-weight: $font-weight-semibold;
+          font-size: 0.875rem;
+        }
+      }
+
+      .signal-metrics {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1rem;
+        background-color: $gray-50;
+        border-radius: 8px;
+
+        .metric-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+
+          .metric-label {
+            font-size: 0.875rem;
+            color: $gray-600;
+            font-weight: $font-weight-medium;
+          }
+
+          .metric-value {
+            font-size: 1rem;
+            font-weight: $font-weight-semibold;
+            color: $gray-900;
+          }
+        }
+      }
+
+      .signal-reason {
+        font-size: 0.875rem;
+        color: $gray-600;
+        line-height: 1.5;
+        padding: 0.75rem;
+        background-color: $gray-50;
+        border-radius: 8px;
+      }
+
+      .signal-date {
+        font-size: 0.75rem;
+        color: $gray-500;
+        text-align: right;
+      }
+    }
+  }
+
+  .loading,
+  .no-data {
+    text-align: center;
+    padding: 3rem;
+    color: $gray-500;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .signals {
+    .signals-section .signals-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -1,0 +1,187 @@
+// ============================================
+// Form Elements - Input & Dropdown Styles
+// ============================================
+
+@use './variables.scss' as *;
+
+// 공통 Input & Select 스타일
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  font-size: 0.95rem;
+  font-family: $font-family-pretendard;
+  color: $gray-900;
+  background-color: white;
+  border: 1.5px solid $gray-300;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  outline: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+  &::placeholder {
+    color: $gray-400;
+    font-weight: $font-weight-regular;
+  }
+
+  &:hover {
+    border-color: $gray-400;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  &:focus {
+    border-color: $primary-600;
+    box-shadow: 0 0 0 3px rgba(133, 105, 255, 0.1), 0 2px 8px rgba(133, 105, 255, 0.15);
+    background-color: white;
+  }
+
+  &:disabled {
+    background-color: $gray-100;
+    color: $gray-500;
+    cursor: not-allowed;
+    border-color: $gray-200;
+  }
+
+  &:invalid:not(:placeholder-shown) {
+    border-color: $error-default;
+    box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.1);
+  }
+}
+
+// Select 전용 스타일
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 12px;
+  padding-right: 2.5rem;
+  cursor: pointer;
+
+  &:hover {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238569ff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  }
+
+  &:focus {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238569ff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  }
+
+  option {
+    padding: 0.5rem;
+    color: $gray-900;
+    background-color: white;
+  }
+}
+
+// Input 그룹 스타일
+.input-group,
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  label {
+    font-weight: $font-weight-medium;
+    color: $gray-700;
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .input-wrapper {
+    position: relative;
+
+    input,
+    select {
+      width: 100%;
+    }
+
+    .input-icon {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: $gray-400;
+      pointer-events: none;
+    }
+  }
+
+  .input-hint {
+    font-size: 0.75rem;
+    color: $gray-500;
+    margin-top: 0.25rem;
+  }
+
+  .input-error {
+    font-size: 0.75rem;
+    color: $error-default;
+    margin-top: 0.25rem;
+  }
+}
+
+// 검색 버튼 스타일
+.search-btn,
+.submit-btn {
+  padding: 0.875rem 2rem;
+  background: linear-gradient(135deg, $primary-600 0%, $primary-700 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: $font-weight-semibold;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(133, 105, 255, 0.2);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(133, 105, 255, 0.3);
+    background: linear-gradient(135deg, $primary-700 0%, $primary-800 100%);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(133, 105, 255, 0.2);
+  }
+
+  &:disabled {
+    background: $gray-300;
+    color: $gray-500;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+// 필터 그리드 레이아웃
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  align-items: end;
+
+  .filter-group {
+    margin-bottom: 0;
+  }
+
+  .search-btn {
+    align-self: end;
+    height: fit-content;
+  }
+}
+
+// 반응형
+@media (max-width: 768px) {
+  .filters {
+    grid-template-columns: 1fr;
+
+    .search-btn {
+      width: 100%;
+    }
+  }
+}
+

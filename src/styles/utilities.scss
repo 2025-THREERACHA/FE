@@ -1,0 +1,372 @@
+@use './variables.scss' as *;
+
+// ============================================
+// Custom Scrollbar
+// ============================================
+
+.custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: $gray-500;
+    border-radius: 8px;
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: white;
+    border-radius: 0px 8px 8px 0px;
+  }
+}
+
+// ============================================
+// Typography Utility Classes
+// ============================================
+
+.text-h1 {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-h1;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-h1;
+}
+
+.text-h2 {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-h2;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-h2;
+}
+
+.text-h3 {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-h3;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-h3;
+}
+
+.text-h4 {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-h4;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-h4;
+}
+
+.text-h5 {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-h5;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-h5;
+}
+
+.text-h6 {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-h6;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-h6;
+}
+
+.text-subtitle1 {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-subtitle1;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-subtitle1;
+}
+
+.text-subtitle2 {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-subtitle2;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-subtitle2;
+}
+
+.text-body1 {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-body1;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-body1;
+}
+
+.text-body2 {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-body2;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-body2;
+}
+
+.text-body3 {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-body3;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-body3;
+}
+
+.text-body4 {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-body4;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-body4;
+}
+
+.text-body5 {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-body5;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-body5;
+}
+
+.text-button-large {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-button-large;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-button-large;
+}
+
+.text-button-medium {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-button-medium;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-button-medium;
+}
+
+.text-button-small {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-button-small;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-button-small;
+}
+
+.text-caption {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-caption;
+  font-weight: $font-weight-light;
+  line-height: $line-height-caption;
+}
+
+.text-overline {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-overline;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-overline;
+  text-transform: uppercase;
+}
+
+.text-label {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-label;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-label;
+  text-transform: uppercase;
+}
+
+.text-component-title-01 {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-component-title-01;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-component-title-01;
+  text-transform: uppercase;
+}
+
+.text-component-title-02 {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-component-title-02;
+  font-weight: $font-weight-black;
+  line-height: $line-height-component-title-02;
+  text-transform: uppercase;
+}
+
+.text-legend {
+  font-family: $font-family-pretendard;
+  font-size: $font-size-legend;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-legend;
+  text-transform: uppercase;
+}
+
+// ============================================
+// Color Utility Classes - Gray
+// ============================================
+
+@mixin generate-color-utilities($color-name, $color-map) {
+  @each $shade, $value in $color-map {
+    .bg-#{$color-name}-#{$shade} {
+      background-color: $value;
+    }
+    .text-#{$color-name}-#{$shade} {
+      color: $value;
+    }
+    .border-#{$color-name}-#{$shade} {
+      border-color: $value;
+    }
+  }
+}
+
+$gray-colors: (
+  50: $gray-50,
+  100: $gray-100,
+  200: $gray-200,
+  300: $gray-300,
+  400: $gray-400,
+  500: $gray-500,
+  600: $gray-600,
+  700: $gray-700,
+  800: $gray-800,
+  900: $gray-900,
+  950: $gray-950,
+);
+
+@include generate-color-utilities('gray', $gray-colors);
+
+// ============================================
+// Color Utility Classes - Primary
+// ============================================
+
+$primary-colors: (
+  50: $primary-50,
+  100: $primary-100,
+  200: $primary-200,
+  300: $primary-300,
+  400: $primary-400,
+  500: $primary-500,
+  600: $primary-600,
+  700: $primary-700,
+  800: $primary-800,
+  900: $primary-900,
+  950: $primary-950,
+);
+
+@include generate-color-utilities('primary', $primary-colors);
+
+// ============================================
+// Color Utility Classes - Secondary
+// ============================================
+
+$secondary-colors: (
+  50: $secondary-50,
+  100: $secondary-100,
+  200: $secondary-200,
+  300: $secondary-300,
+  400: $secondary-400,
+  500: $secondary-500,
+  600: $secondary-600,
+  700: $secondary-700,
+  800: $secondary-800,
+  900: $secondary-900,
+  950: $secondary-950,
+);
+
+@include generate-color-utilities('secondary', $secondary-colors);
+
+// ============================================
+// Color Utility Classes - Tertiary
+// ============================================
+
+$tertiary-colors: (
+  50: $tertiary-50,
+  100: $tertiary-100,
+  200: $tertiary-200,
+  300: $tertiary-300,
+  400: $tertiary-400,
+  500: $tertiary-500,
+  600: $tertiary-600,
+  700: $tertiary-700,
+  800: $tertiary-800,
+  900: $tertiary-900,
+  950: $tertiary-950,
+);
+
+@include generate-color-utilities('tertiary', $tertiary-colors);
+
+// ============================================
+// Color Utility Classes - Opacity
+// ============================================
+
+$opacity-colors: (
+  100: $opacity-100,
+  200: $opacity-200,
+  300: $opacity-300,
+  400: $opacity-400,
+  500: $opacity-500,
+  600: $opacity-600,
+  700: $opacity-700,
+  800: $opacity-800,
+  900: $opacity-900,
+);
+
+@each $shade, $value in $opacity-colors {
+  .bg-opacity-#{$shade} {
+    background-color: $value;
+  }
+}
+
+// ============================================
+// Color Utility Classes - Error
+// ============================================
+
+.bg-error-default { background-color: $error-default; }
+.bg-error-on { background-color: $error-on; }
+.bg-error-ctr { background-color: $error-ctr; }
+.bg-error-on-ctr { background-color: $error-onCtr; }
+
+.text-error-default { color: $error-default; }
+.text-error-on { color: $error-on; }
+.text-error-ctr { color: $error-ctr; }
+.text-error-on-ctr { color: $error-onCtr; }
+
+.border-error-default { border-color: $error-default; }
+.border-error-on { border-color: $error-on; }
+.border-error-ctr { border-color: $error-ctr; }
+.border-error-on-ctr { border-color: $error-onCtr; }
+
+// ============================================
+// Color Utility Classes - Success
+// ============================================
+
+.bg-success-default { background-color: $success-default; }
+.bg-success-on { background-color: $success-on; }
+.bg-success-ctr { background-color: $success-ctr; }
+.bg-success-on-ctr { background-color: $success-onCtr; }
+
+.text-success-default { color: $success-default; }
+.text-success-on { color: $success-on; }
+.text-success-ctr { color: $success-ctr; }
+.text-success-on-ctr { color: $success-onCtr; }
+
+.border-success-default { border-color: $success-default; }
+.border-success-on { border-color: $success-on; }
+.border-success-ctr { border-color: $success-ctr; }
+.border-success-on-ctr { border-color: $success-onCtr; }
+
+// ============================================
+// Color Utility Classes - Chart
+// ============================================
+
+$chart-colors: (
+  "red": $chart-red,
+  "orange": $chart-orange,
+  "yellow": $chart-yellow,
+  "green": $chart-green,
+  "mint": $chart-mint,
+  "skyblue": $chart-skyblue,
+  "blue": $chart-blue,
+  "indigo": $chart-indigo,
+  "purple": $chart-purple,
+  "pink": $chart-pink,
+  "brown": $chart-brown,
+  "gray": $chart-gray,
+);
+
+@each $name, $value in $chart-colors {
+  .bg-chart-#{$name} {
+    background-color: $value;
+  }
+  .text-chart-#{$name} {
+    color: $value;
+  }
+  .border-chart-#{$name} {
+    border-color: $value;
+  }
+}
+

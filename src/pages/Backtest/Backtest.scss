@@ -1,0 +1,157 @@
+@use '../../styles/variables.scss' as *;
+
+.backtest {
+  .page-header {
+    margin-bottom: 2rem;
+
+    h2 {
+      margin: 0 0 0.5rem 0;
+      font-size: 2rem;
+      font-weight: $font-weight-bold;
+      color: $gray-900;
+    }
+
+    .page-description {
+      margin: 0;
+      font-size: 1rem;
+      color: $gray-600;
+    }
+  }
+
+  .filter-card {
+    margin-bottom: 2rem;
+  }
+
+  .performance-section {
+    margin-bottom: 2rem;
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .kpi-card {
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+      border: 1px solid $gray-200;
+      border-radius: 12px;
+      text-align: center;
+      transition: all 0.2s;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .kpi-label {
+        font-size: 0.875rem;
+        font-weight: $font-weight-medium;
+        color: $gray-600;
+        margin-bottom: 0.75rem;
+      }
+
+      .kpi-value {
+        font-size: 2rem;
+        font-weight: $font-weight-bold;
+        line-height: 1.2;
+      }
+
+      &.positive .kpi-value {
+        color: $success-default;
+      }
+
+      &.negative .kpi-value {
+        color: $error-default;
+      }
+
+      &.neutral .kpi-value {
+        color: $primary-600;
+      }
+    }
+  }
+
+  .strategy-section {
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .strategy-card {
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+      border: 1.5px solid $gray-200;
+      border-radius: 12px;
+      transition: all 0.2s;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border-color: $primary-300;
+      }
+
+      .strategy-name {
+        margin: 0 0 1rem 0;
+        font-size: 1.25rem;
+        font-weight: $font-weight-bold;
+        color: $gray-900;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid $gray-100;
+      }
+
+      .strategy-stats {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+
+        .stat-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 0.75rem;
+          background-color: $gray-50;
+          border-radius: 8px;
+
+          .stat-label {
+            font-size: 0.875rem;
+            color: $gray-600;
+            font-weight: $font-weight-medium;
+          }
+
+          .stat-value {
+            font-size: 1rem;
+            font-weight: $font-weight-semibold;
+            color: $gray-900;
+
+            &.positive {
+              color: $success-default;
+            }
+
+            &.negative {
+              color: $error-default;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .loading {
+    text-align: center;
+    padding: 3rem;
+    color: $gray-500;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .backtest {
+    .performance-section .kpi-grid,
+    .strategy-section .strategy-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
